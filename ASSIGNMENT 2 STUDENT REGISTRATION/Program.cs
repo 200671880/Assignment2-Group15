@@ -540,3 +540,115 @@ namespace ASSIGNMENT_2_STUDENT_REGISTRATION
             Console.WriteLine("\nTotal Available Courses: " + courses.Count);
         }
 
+
+        // #################################################################
+        // SECTION 7: REPORTS
+        // Registration reports built with StringBuilder
+        // #################################################################
+
+        // =====================================
+        // INDIVIDUAL REGISTRATION REPORT
+        // USING STRINGBUILDER
+        // =====================================
+
+        static void GenerateStudentRegistrationReport(Student student)
+        {
+            StringBuilder report = new StringBuilder();
+
+            report.AppendLine();
+            report.AppendLine("==================================================");
+            report.AppendLine("           STUDENT REGISTRATION REPORT");
+            report.AppendLine("==================================================");
+
+            report.AppendLine("Student ID: " + student.StudentID);
+            report.AppendLine("Student Name: " + student.StudentName);
+
+            report.AppendLine("\nREGISTERED COURSES:");
+
+            int totalCredits = 0;
+
+            foreach (string code in student.GetRegisteredCourses())
+            {
+                foreach (Course course in courses)
+                {
+                    if (course.CourseCode.Equals(
+                        code, StringComparison.OrdinalIgnoreCase))
+                    {
+                        report.AppendLine("------------------------------------------");
+                        report.AppendLine("Course Code: " + course.CourseCode);
+                        report.AppendLine("Course Name: " + course.CourseName);
+                        report.AppendLine("Credit Hours: " + course.Credits);
+
+                        totalCredits += course.Credits;
+                    }
+                }
+            }
+
+            report.AppendLine("------------------------------------------");
+            report.AppendLine("Total Credit Hours: " + totalCredits);
+            report.AppendLine("==================================================");
+            report.AppendLine("           PENDING CONFIRMATION");
+            report.AppendLine("==================================================");
+
+            Console.WriteLine(report.ToString());
+        }
+
+        // =====================================
+        // GENERATE REPORT FOR ALL STUDENTS
+        // USING STRINGBUILDER
+        // =====================================
+
+        static void GenerateReport()
+        {
+            Console.Clear();
+
+            Console.WriteLine("==================================================");
+            Console.WriteLine("             REGISTRATION REPORT");
+            Console.WriteLine("==================================================");
+
+            if (students.Count == 0)
+            {
+                Console.WriteLine("\nNo students have been registered yet.");
+                return;
+            }
+
+            StringBuilder report = new StringBuilder();
+
+            foreach (Student student in students)
+            {
+                report.AppendLine();
+                report.AppendLine("Student ID: " + student.StudentID);
+                report.AppendLine("Student Name: " + student.StudentName);
+
+                report.AppendLine("\nRegistered Courses:");
+
+                int totalCredits = 0;
+
+                foreach (string code in student.GetRegisteredCourses())
+                {
+                    foreach (Course course in courses)
+                    {
+                        if (course.CourseCode.Equals(
+                            code, StringComparison.OrdinalIgnoreCase))
+                        {
+                            report.AppendLine("------------------------------------------");
+                            report.AppendLine("Course Code: " + course.CourseCode);
+                            report.AppendLine("Course Name: " + course.CourseName);
+                            report.AppendLine("Credit Hours: " + course.Credits);
+
+                            totalCredits += course.Credits;
+                        }
+                    }
+                }
+
+                report.AppendLine("Total Credit Hours: " + totalCredits);
+                report.AppendLine("------------------------------------------");
+            }
+
+            report.AppendLine("\nTotal Registered Students: " + students.Count);
+            report.AppendLine("==================================================");
+
+            Console.WriteLine(report.ToString());
+        }
+    }
+}
