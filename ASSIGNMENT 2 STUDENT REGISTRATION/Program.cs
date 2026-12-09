@@ -329,3 +329,214 @@ namespace ASSIGNMENT_2_STUDENT_REGISTRATION
 
             Console.WriteLine("\nTotal Registered Students: " + students.Count);
         }
+
+
+        // #################################################################
+        // SECTION 5: STUDENT REGISTRATION
+        // Registering a new student and choosing their courses
+        // #################################################################
+
+        // =====================================
+        // REGISTER STUDENT
+        // =====================================
+
+        static void RegisterStudent()
+        {
+            Console.Clear();
+
+            Console.WriteLine("==================================================");
+            Console.WriteLine("              STUDENT REGISTRATION");
+            Console.WriteLine("==================================================");
+
+            // ENTER STUDENT ID (numeric only, asks again on error)
+
+            string studentID = ReadStudentId();
+
+            // CHECK DUPLICATE STUDENT ID
+
+            foreach (Student existingStudent in students)
+            {
+                if (existingStudent.StudentID.Equals(
+                    studentID, StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("\nError: This student number is already registered.");
+                    return;
+                }
+            }
+
+            // ENTER STUDENT NAME (asks again if empty)
+
+            string studentName = ReadNonEmptyText(
+                "Enter Student Name: ",
+                "Error: Student name cannot be empty. Please enter a valid name.\n");
+
+            // CREATE STUDENT
+
+            Student newStudent = new Student(studentID, studentName);
+
+            // DISPLAY AVAILABLE COURSES
+
+            DisplayCourses();
+
+            // ALLOW STUDENT TO SELECT COURSES
+
+            bool selectingCourses = true;
+
+            while (selectingCourses)
+            {
+                Console.Write("\nEnter Course Code to Register (or DONE to finish): ");
+
+                string courseCode = (Console.ReadLine() ?? "").Trim();
+
+                if (courseCode.Equals("DONE",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    if (newStudent.GetRegisteredCourses().Count == 0)
+                    {
+                        Console.WriteLine("\nError: Please register at least one course.");
+                        continue;
+                    }
+
+                    selectingCourses = false;
+                    break;
+                }
+
+                if (string.IsNullOrWhiteSpace(courseCode))
+                {
+                    Console.WriteLine("\nError: Course code cannot be empty.");
+                    continue;
+                }
+
+                Course selectedCourse = null;
+
+                foreach (Course course in courses)
+                {
+                    if (course.CourseCode.Equals(
+                        courseCode, StringComparison.OrdinalIgnoreCase))
+                    {
+                        selectedCourse = course;
+                        break;
+                    }
+                }
+
+                // COURSE DOES NOT EXIST
+
+                if (selectedCourse == null)
+                {
+                    Console.WriteLine("\nError: Course \"" + courseCode + "\" does not exist. Please try again.");
+                    continue;
+                }
+
+                // REGISTER SELECTED COURSE
+
+                bool added = newStudent.RegisterCourse(
+                    selectedCourse.CourseCode);
+
+                if (added)
+                {
+                    Console.WriteLine("\nCourse added to student registration.");
+                    Console.WriteLine("Course Name: " + selectedCourse.CourseName);
+                    Console.WriteLine("Credit Hours: " + selectedCourse.Credits);
+                }
+                else
+                {
+                    Console.WriteLine("\nThis student has already selected this course.");
+                }
+            }
+
+            // GENERATE INDIVIDUAL REPORT
+
+            GenerateStudentRegistrationReport(newStudent);
+
+            // ASK FOR CONFIRMATION
+
+            Console.WriteLine("\nPlease review your registration details.");
+
+            Console.Write("Type CONFIRMED to complete registration: ");
+
+            string confirmation = Console.ReadLine() ?? "";
+
+            if (confirmation.Trim().Equals(
+                "CONFIRMED", StringComparison.OrdinalIgnoreCase))
+            {
+                students.Add(newStudent);
+
+                Console.WriteLine("\n==================================================");
+                Console.WriteLine("       STUDENT REGISTRATION SUCCESSFUL!");
+                Console.WriteLine("==================================================");
+
+                Console.WriteLine("Student ID: " + newStudent.StudentID);
+                Console.WriteLine("Student Name: " + newStudent.StudentName);
+
+                Console.WriteLine("\nYour registration has been saved successfully.");
+            }
+            else
+            {
+                Console.WriteLine("\nRegistration cancelled.");
+                Console.WriteLine("Student was not added to the system.");
+            }
+        }
+
+
+        // #################################################################
+        // SECTION 6: COURSE MANAGEMENT
+        // Adding new courses to the system
+        // #################################################################
+
+        // =====================================
+        // ADD NEW COURSE
+        // =====================================
+
+        static void AddCourse()
+        {
+            Console.Clear();
+
+            Console.WriteLine("==================================================");
+            Console.WriteLine("                 ADD NEW COURSE");
+            Console.WriteLine("==================================================");
+
+            // COURSE CODE (asks again if empty)
+
+            string code = ReadNonEmptyText(
+                "\nEnter Course Code: ",
+                "Error: Course code cannot be empty. Please try again.");
+
+            // CHECK DUPLICATE COURSE CODE
+
+            foreach (Course course in courses)
+            {
+                if (course.CourseCode.Equals(
+                    code, StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("\nError: This course code already exists.");
+                    return;
+                }
+            }
+
+            // COURSE NAME (asks again if empty)
+
+            string name = ReadNonEmptyText(
+                "Enter Course Name: ",
+                "Error: Course name cannot be empty. Please enter a valid course name.\n");
+
+            // CREDIT HOURS (asks again if letters / invalid)
+
+            int credits = ReadCredits();
+
+            // CREATE AND ADD NEW COURSE
+
+            Course newCourse = new Course(code, name, credits);
+
+            courses.Add(newCourse);
+
+            Console.WriteLine("\n==================================================");
+            Console.WriteLine("          COURSE ADDED SUCCESSFULLY!");
+            Console.WriteLine("==================================================");
+
+            Console.WriteLine("Course Code: " + newCourse.CourseCode);
+            Console.WriteLine("Course Name: " + newCourse.CourseName);
+            Console.WriteLine("Credit Hours: " + newCourse.Credits);
+
+            Console.WriteLine("\nTotal Available Courses: " + courses.Count);
+        }
+
