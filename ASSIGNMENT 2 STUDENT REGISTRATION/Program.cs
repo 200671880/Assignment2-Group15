@@ -224,3 +224,108 @@ namespace ASSIGNMENT_2_STUDENT_REGISTRATION
                 }
             }
         }
+
+
+        // #################################################################
+        // SECTION 4: DISPLAY METHODS
+        // Screens that show information (dashboard, courses, students)
+        // #################################################################
+
+        // =====================================
+        // MAIN DASHBOARD
+        // =====================================
+
+        static void DisplayDashboard()
+        {
+            Console.Clear();
+
+            Console.WriteLine("==================================================");
+            Console.WriteLine("          STUDENT COURSE REGISTRATION");
+            Console.WriteLine("==================================================");
+
+            Console.WriteLine("\n                 MAIN DASHBOARD");
+            Console.WriteLine("--------------------------------------------------");
+
+            Console.WriteLine("1. Register Student");
+            Console.WriteLine("2. View Registered Students");
+            Console.WriteLine("3. View Available Courses");
+            Console.WriteLine("4. Generate Registration Report");
+            Console.WriteLine("5. Add New Course");
+            Console.WriteLine("6. Exit");
+
+            Console.WriteLine("--------------------------------------------------");
+
+            Console.WriteLine("\nTotal Registered Students: " + students.Count);
+            Console.WriteLine("Total Available Courses: " + courses.Count);
+
+            Console.WriteLine("==================================================");
+        }
+
+        // =====================================
+        // DISPLAY AVAILABLE COURSES
+        // =====================================
+
+        static void DisplayCourses()
+        {
+            Console.WriteLine("\n==================================================");
+            Console.WriteLine("                AVAILABLE COURSES");
+            Console.WriteLine("==================================================");
+
+            Console.WriteLine(
+                $"{"COURSE CODE",-12} {"COURSE NAME",-35} {"CREDITS"}");
+
+            Console.WriteLine("--------------------------------------------------");
+
+            foreach (Course course in courses)
+            {
+                course.DisplayCourseInfo();
+            }
+
+            Console.WriteLine("==================================================");
+            Console.WriteLine("Total Available Courses: " + courses.Count);
+        }
+
+        // =====================================
+        // DISPLAY REGISTERED STUDENTS
+        // =====================================
+
+        static void DisplayStudents()
+        {
+            Console.Clear();
+
+            Console.WriteLine("==================================================");
+            Console.WriteLine("               REGISTERED STUDENTS");
+            Console.WriteLine("==================================================");
+
+            if (students.Count == 0)
+            {
+                Console.WriteLine("\nNo students registered yet.");
+                return;
+            }
+
+            foreach (Student student in students)
+            {
+                Console.WriteLine("\nStudent ID: " + student.StudentID);
+                Console.WriteLine("Student Name: " + student.StudentName);
+
+                Console.WriteLine("\nREGISTERED COURSES:");
+
+                foreach (string code in student.GetRegisteredCourses())
+                {
+                    foreach (Course course in courses)
+                    {
+                        if (course.CourseCode.Equals(
+                            code, StringComparison.OrdinalIgnoreCase))
+                        {
+                            Console.WriteLine("Course Code: " + course.CourseCode);
+                            Console.WriteLine("Course Name: " + course.CourseName);
+                            Console.WriteLine("Credit Hours: " + course.Credits);
+                        }
+                    }
+                }
+
+                Console.WriteLine("------------------------------------------");
+            }
+
+            Console.WriteLine("\nTotal Registered Students: " + students.Count);
+        }
